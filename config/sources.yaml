@@ -1,0 +1,40 @@
+# 书籍来源配置
+# 支持 ctext / gushiwen / bing / custom
+
+sources:
+  # CTEXT API - 中文古典文献结构化来源（优先）
+  ctext:
+    enabled: true
+    base_url: "https://ctext.org/api.php"
+    params:
+      oper: "getctext"
+      format: "text"
+
+  # 古诗文网
+  gushiwen:
+    enabled: true
+    base_url: "https://so.gushiwen.cn/search.aspx"
+    selector: ".contson"
+
+  # Bing Search 发现模式
+  bing:
+    enabled: true
+    query_template: "{title} 全文 site:ctext.org OR site:gushiwen.cn"
+
+# 常见中文历史书籍映射（书名 → CTEXT book ID）
+ctext_book_ids:
+  三国演义: "sanguo-yanyi"
+  史记: "shiji"
+  红楼梦: "hongloumeng"
+  水浒传: "shuihu-zhuan"
+  西游记: "xiyou-ji"
+  资治通鉴: "zizhi-tongjian"
+  汉书: "hanshu"
+  后汉书: "houhanshu"
+  三国志: "sanguozhi"
+
+# 文本分块配置
+chunking:
+  chapter_pattern: "第[零一二三四五六七八九十百千\\d]+[回章节卷]"
+  fallback_chunk_size: 3000   # tokens
+  chunk_overlap: 500
